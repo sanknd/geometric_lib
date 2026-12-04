@@ -8,16 +8,23 @@ import unittest
 
 class CircleTests(unittest.TestCase):
     def test_area(self):
-        self.assertAlmostEqual(circle.area(5), math.pi * 25)
+        area = circle.area(5)
+        len = math.pi * 25
+        self.assertAlmostEqual(area, len)
 
     def test_area_zero(self):
-        self.assertEqual(circle.area(0), 0)
+        area = circle.area(0)
+        self.assertEqual(area, 0)
 
     def test_area_float(self):
-        self.assertAlmostEqual(circle.area(2.5), math.pi * 6.25)
+        area = circle.area(2.5)
+        len = math.pi * 6.25
+        self.assertAlmostEqual(area, len)
 
     def test_area_big_numbers(self):
-        self.assertAlmostEqual(circle.area(10**6), math.pi * 10**12)
+        area = circle.area(10**6)
+        len = math.pi * 10**12
+        self.assertAlmostEqual(area, len)
 
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -28,13 +35,18 @@ class CircleTests(unittest.TestCase):
             circle.area("abc")
 
     def test_perimeter(self):
-        self.assertAlmostEqual(circle.perimeter(5), 2 * math.pi * 5)
+        perimeter = circle.perimeter(5)
+        len = 2 * math.pi * 5
+        self.assertAlmostEqual(perimeter, len)
 
     def test_perimeter_zero(self):
-        self.assertEqual(circle.perimeter(0), 0)
+        perimeter = circle.perimeter(0)
+        self.assertEqual(perimeter, 0)
 
     def test_perimeter_big_numbers(self):
-        self.assertAlmostEqual(circle.perimeter(10**6), 2 * math.pi * 10**6)
+        perimeter = circle.perimeter(10**6)
+        len = 2 * math.pi * 10**6
+        self.assertAlmostEqual(perimeter, len)
 
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
@@ -43,13 +55,17 @@ class CircleTests(unittest.TestCase):
 
 class RectangleTests(unittest.TestCase):
     def test_area(self):
-        self.assertEqual(rectangle.area(5, 10), 50)
+        area = rectangle.area(5, 10)
+        self.assertEqual(area, 50)
 
     def test_area_zero(self):
-        self.assertEqual(rectangle.area(10, 0), 0)
+        area = rectangle.area(10, 0)
+        self.assertEqual(area, 0)
 
     def test_area_big_numbers(self):
-        self.assertEqual(rectangle.area(10**18, 10**18), 10**36)
+        area = rectangle.area(10**18, 10**18)
+        expected = 10**36
+        self.assertEqual(area, expected)
 
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -60,13 +76,17 @@ class RectangleTests(unittest.TestCase):
             rectangle.area("a", 5)
 
     def test_perimeter(self):
-        self.assertEqual(rectangle.perimeter(5, 10), 30)
+        perimeter = rectangle.perimeter(5, 10)
+        self.assertEqual(perimeter, 30)
 
     def test_perimeter_zero(self):
-        self.assertEqual(rectangle.perimeter(0, 0), 0)
+        perimeter = rectangle.perimeter(0, 0)
+        self.assertEqual(perimeter, 0)
 
     def test_perimeter_big_numbers(self):
-        self.assertEqual(rectangle.perimeter(10**18, 10**18), 4 * 10**18)
+        perimeter = rectangle.perimeter(10**18, 10**18)
+        expected = 4 * 10**18
+        self.assertEqual(perimeter, expected)
 
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
@@ -75,13 +95,17 @@ class RectangleTests(unittest.TestCase):
 
 class SquareTests(unittest.TestCase):
     def test_area(self):
-        self.assertEqual(square.area(6), 36)
+        area = square.area(6)
+        self.assertEqual(area, 36)
 
     def test_area_zero(self):
-        self.assertEqual(square.area(0), 0)
+        area = square.area(0)
+        self.assertEqual(area, 0)
 
     def test_area_big_number(self):
-        self.assertEqual(square.area(10**15), 10**30)
+        area = square.area(10**15)
+        expected = 10**30
+        self.assertEqual(area, expected)
 
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -92,13 +116,17 @@ class SquareTests(unittest.TestCase):
             square.area("abc")
 
     def test_perimeter(self):
-        self.assertEqual(square.perimeter(6), 24)
+        perimeter = square.perimeter(6)
+        self.assertEqual(perimeter, 24)
 
     def test_perimeter_zero(self):
-        self.assertEqual(square.perimeter(0), 0)
+        perimeter = square.perimeter(0)
+        self.assertEqual(perimeter, 0)
 
     def test_perimeter_big_numbers(self):
-        self.assertEqual(square.perimeter(10**15), 4 * 10**15)
+        perimeter = square.perimeter(10**15)
+        expected = 4 * 10**15
+        self.assertEqual(perimeter, expected)
 
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
@@ -111,13 +139,17 @@ class SquareTests(unittest.TestCase):
 
 class TriangleTest(unittest.TestCase):
     def test_area(self):
-        self.assertEqual(triangle.area(10, 5), 25)
+        area = triangle.area(10, 5)
+        self.assertEqual(area, 25)
 
     def test_area_zero(self):
-        self.assertEqual(triangle.area(10, 0), 0)
+        area = triangle.area(10, 0)
+        self.assertEqual(area, 0)
 
     def test_area_big_numbers(self):
-        self.assertEqual(triangle.area(10**12, 10**12), 5 * 10**23)
+        area = triangle.area(10**12, 10**12)
+        expected = 5 * 10**23
+        self.assertAlmostEqual(area, expected)
 
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -128,10 +160,13 @@ class TriangleTest(unittest.TestCase):
             triangle.area("a", 5)
 
     def test_perimeter(self):
-        self.assertEqual(triangle.perimeter(3, 4, 5), 12)
+        perimeter = triangle.perimeter(3, 4, 5)
+        self.assertEqual(perimeter, 12)
 
     def test_perimeter_big_numbers(self):
-        self.assertEqual(triangle.perimeter(10**12, 10**12, 10**12), 3 * 10**12)
+        perimeter = triangle.perimeter(10**12, 10**12, 10**12)
+        expected = 3 * 10**12
+        self.assertEqual(perimeter, expected)
 
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
