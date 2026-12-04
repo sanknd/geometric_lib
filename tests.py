@@ -64,8 +64,8 @@ class RectangleTests(unittest.TestCase):
 
     def test_area_big_numbers(self):
         area = rectangle.area(10**18, 10**18)
-        expected = 10**36
-        self.assertEqual(area, expected)
+        len = 10**36
+        self.assertEqual(area, len)
 
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -85,8 +85,8 @@ class RectangleTests(unittest.TestCase):
 
     def test_perimeter_big_numbers(self):
         perimeter = rectangle.perimeter(10**18, 10**18)
-        expected = 4 * 10**18
-        self.assertEqual(perimeter, expected)
+        len = 4 * 10**18
+        self.assertEqual(perimeter, len)
 
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
@@ -104,8 +104,8 @@ class SquareTests(unittest.TestCase):
 
     def test_area_big_number(self):
         area = square.area(10**15)
-        expected = 10**30
-        self.assertEqual(area, expected)
+        len = 10**30
+        self.assertEqual(area, len)
 
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -125,8 +125,8 @@ class SquareTests(unittest.TestCase):
 
     def test_perimeter_big_numbers(self):
         perimeter = square.perimeter(10**15)
-        expected = 4 * 10**15
-        self.assertEqual(perimeter, expected)
+        len = 4 * 10**15
+        self.assertEqual(perimeter, len)
 
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
@@ -148,8 +148,8 @@ class TriangleTest(unittest.TestCase):
 
     def test_area_big_numbers(self):
         area = triangle.area(10**12, 10**12)
-        expected = 5 * 10**23
-        self.assertAlmostEqual(area, expected)
+        len = 5 * 10**23
+        self.assertAlmostEqual(area, len)
 
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -165,8 +165,8 @@ class TriangleTest(unittest.TestCase):
 
     def test_perimeter_big_numbers(self):
         perimeter = triangle.perimeter(10**12, 10**12, 10**12)
-        expected = 3 * 10**12
-        self.assertEqual(perimeter, expected)
+        len = 3 * 10**12
+        self.assertEqual(perimeter, len)
 
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
