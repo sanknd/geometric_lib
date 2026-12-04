@@ -7,16 +7,20 @@ import unittest
 
 class CircleTests(unittest.TestCase):
     def test_area(self):
-        self.assertAlmostEqual(circle.area(5), 78.53981633974483)
+        res = circle.area(5)
+        self.assertAlmostEqual(res, 78.53981633974483)
 
     def test_area_zero(self):
-        self.assertEqual(circle.area(0), 0)
+        res = circle.area(0)
+        self.assertEqual(res, 0)
 
     def test_area_float(self):
-        self.assertAlmostEqual(circle.area(2.5), 19.634954084936208)
+        res = circle.area(2.5)
+        self.assertAlmostEqual(res, 19.634954084936208)
 
     def test_area_big_numbers(self):
-        self.assertAlmostEqual(circle.area(1000000), 3141592653589.793)
+        res = circle.area(1000000)
+        self.assertAlmostEqual(res, 3141592653589.793)
 
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -27,13 +31,16 @@ class CircleTests(unittest.TestCase):
             circle.area("abc")
 
     def test_perimeter(self):
-        self.assertAlmostEqual(circle.perimeter(5), 31.41592653589793)
+        res = circle.perimeter(5)
+        self.assertAlmostEqual(res, 31.41592653589793)
 
     def test_perimeter_zero(self):
-        self.assertEqual(circle.perimeter(0), 0)
+        res = circle.perimeter(0)
+        self.assertEqual(res, 0)
 
     def test_perimeter_big_numbers(self):
-        self.assertAlmostEqual(circle.perimeter(1000000), 6283185.307179586)
+        res = circle.perimeter(1000000)
+        self.assertAlmostEqual(res, 6283185.307179586)
 
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
@@ -42,13 +49,16 @@ class CircleTests(unittest.TestCase):
 
 class RectangleTests(unittest.TestCase):
     def test_area(self):
-        self.assertEqual(rectangle.area(5, 10), 50)
+        res = rectangle.area(5, 10)
+        self.assertEqual(res, 50)
 
     def test_area_zero(self):
-        self.assertEqual(rectangle.area(10, 0), 0)
+        res = rectangle.area(10, 0)
+        self.assertEqual(res, 0)
 
     def test_area_big_numbers(self):
-        self.assertEqual(rectangle.area(1000000000000000000, 1000000000000000000), 1000000000000000000000000000000000000)
+        res = rectangle.area(1000000000000000000, 1000000000000000000)
+        self.assertEqual(res, 1000000000000000000000000000000000000)
 
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -59,13 +69,16 @@ class RectangleTests(unittest.TestCase):
             rectangle.area("a", 5)
 
     def test_perimeter(self):
-        self.assertEqual(rectangle.perimeter(5, 10), 30)
+        res = rectangle.perimeter(5, 10)
+        self.assertEqual(res, 30)
 
     def test_perimeter_zero(self):
-        self.assertEqual(rectangle.perimeter(0, 0), 0)
+        res = rectangle.perimeter(0, 0)
+        self.assertEqual(res, 0)
 
     def test_perimeter_big_numbers(self):
-        self.assertEqual(rectangle.perimeter(1000000000000000000, 1000000000000000000), 4000000000000000000)
+        res = rectangle.perimeter(1000000000000000000, 1000000000000000000)
+        self.assertEqual(res, 4000000000000000000)
 
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
@@ -74,13 +87,16 @@ class RectangleTests(unittest.TestCase):
 
 class SquareTests(unittest.TestCase):
     def test_area(self):
-        self.assertEqual(square.area(6), 36)
+        res = square.area(6)
+        self.assertEqual(res, 36)
 
     def test_area_zero(self):
-        self.assertEqual(square.area(0), 0)
+        res = square.area(0)
+        self.assertEqual(res, 0)
 
     def test_area_big_number(self):
-        self.assertEqual(square.area(1000000000000000), 1000000000000000000000000000000)
+        res = square.area(1000000000000000)
+        self.assertEqual(res, 1000000000000000000000000000000)
 
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -91,13 +107,16 @@ class SquareTests(unittest.TestCase):
             square.area("abc")
 
     def test_perimeter(self):
-        self.assertEqual(square.perimeter(6), 24)
+        res = square.perimeter(6)
+        self.assertEqual(res, 24)
 
     def test_perimeter_zero(self):
-        self.assertEqual(square.perimeter(0), 0)
+        res = square.perimeter(0)
+        self.assertEqual(res, 0)
 
     def test_perimeter_big_numbers(self):
-        self.assertEqual(square.perimeter(1000000000000000), 4000000000000000)
+        res = square.perimeter(1000000000000000)
+        self.assertEqual(res, 4000000000000000)
 
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
@@ -110,13 +129,16 @@ class SquareTests(unittest.TestCase):
 
 class TriangleTest(unittest.TestCase):
     def test_area(self):
-        self.assertEqual(triangle.area(10, 5), 25)
+        res = triangle.area(10, 5)
+        self.assertEqual(res, 25)
 
     def test_area_zero(self):
-        self.assertEqual(triangle.area(10, 0), 0)
+        res = triangle.area(10, 0)
+        self.assertEqual(res, 0)
 
     def test_area_big_numbers(self):
-        self.assertAlmostEqual(triangle.area(1000000000000, 1000000000000), 500000000000000000000000)
+        res = triangle.area(1000000000000, 1000000000000)
+        self.assertAlmostEqual(res, 500000000000000000000000)
 
     def test_area_negative(self):
         with self.assertRaises(ValueError):
@@ -127,10 +149,12 @@ class TriangleTest(unittest.TestCase):
             triangle.area("a", 5)
 
     def test_perimeter(self):
-        self.assertEqual(triangle.perimeter(3, 4, 5), 12)
+        res = triangle.perimeter(3, 4, 5)
+        self.assertEqual(res, 12)
 
     def test_perimeter_big_numbers(self):
-        self.assertEqual(triangle.perimeter(1000000000000, 1000000000000, 1000000000000), 3000000000000)
+        res = triangle.perimeter(1000000000000, 1000000000000, 1000000000000)
+        self.assertEqual(res, 3000000000000)
 
     def test_perimeter_negative(self):
         with self.assertRaises(ValueError):
